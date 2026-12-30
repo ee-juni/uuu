@@ -2,7 +2,7 @@
 
 Each rule has a tell, a fix, a before and after, and the case where you leave it alone. "Source" numbers are the 50 rules of @gkurttech's series.
 
-Measure before you move anything. The [audit snippet](#audit-snippet) at the end lists near-miss edges, phantom gaps and mismatched corners from the live page.
+Measure before you move anything. The [audit snippet](#audit-snippet) at the end lists near-miss edges, phantom gaps and mismatched corners from the live page. Operate screens also have a [first-screen budget](#first-screen-budget-operate).
 
 ## L1. Zero-pixel alignment
 
@@ -169,7 +169,7 @@ After: a large photograph of the moon at the top, the title and "Book a place" u
 
 Never invent the anchor. If there is no real photo or number, ask for one or leave a marked slot (see K8 in [components-states.md](components-states.md)).
 
-**Leave it when:** people scan for one row: dense lists, settings, forms, admin tables. There the best anchor is a clear title and good alignment.
+**Leave it when:** people scan for one row: dense lists, settings, forms, admin tables. There the best anchor is a clear title and good alignment, and the [first-screen budget](#first-screen-budget-operate) applies instead.
 **Source:** rule 41 (Part 5).
 
 ## L7. No grid or dot backgrounds
@@ -243,6 +243,32 @@ Name the three apps in the report. If you could not look at real ones, say you w
 
 **Leave it when:** the product's own users already know a different placement. Moving a control people use every day needs their owner's agreement, so put it under Ask first.
 **Source:** rule 9 (Part 1).
+
+## First-screen budget (Operate)
+
+Not a numbered rule of the series. It makes "the data comes first" something you can measure. Operate screens only.
+
+**Tell:** a tall header, a KPI strip and a large chart, with one row of the list people came for at the bottom edge.
+**Fix:** at 1440×900 the main work list or table shows **at least 5 full rows** without scrolling. The first row may start no lower than `900 - 5 × row height`. If fewer fit, compress in this order and stop as soon as five fit:
+
+1. the header: one bar, title and time range on one line, no subtitle
+2. the KPI strip: label and number, smaller padding
+3. the chart: less height, and its table view behind a disclosure
+
+Never get there by shrinking text, row click areas or the gaps that show grouping.
+
+Before, 56px rows: header 64, title and subtitle 96, KPI strip 120, chart 340, filters and table head 130, gaps. The first row starts at 815px and one row is visible.
+
+After: header 48, title 40, KPI strip 80, chart 216, filters 40, table head 36, five gaps of 24. The first row starts at 580px and five rows fit.
+
+**Every count leads to its items.** A summary number is reachable from the main list: "49 failed" is a link that filters the list to those 49. If the list holds only a sample, a page or a shorter period, say so beside the count and give the way to the rest:
+
+```html
+<a href="?status=failed">49 failed</a>
+<p>Showing 19 of 1,456 deliveries. 5 of the 49 failures are listed. <a href="/deliveries?status=failed">See all 49</a></p>
+```
+
+**Leave it when:** the list has fewer than five items and all of them show, or the main work is not a list: an editor, a map, a form, a single record. On phones there is no row count, but the list still starts before the second screen.
 
 ## Audit snippet
 

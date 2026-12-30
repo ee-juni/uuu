@@ -4,6 +4,8 @@ Use this file to jump-start an audit. A search hit is a lead, not a finding. A c
 
 Rule IDs point to the other reference files.
 
+Start with the script where the page can run: `node <skill folder>/scripts/lint.mjs <file or URL> --mode <mode>`. It measures the rendered page, so it finds a purple by its hue whatever the hex (C1), counts drawn font sizes (T1), checks numeric columns (T3), badges (K2), filled buttons (K1), rows on the first screen, reduced motion (B8) and overflow at 320px, and reloads a filtered page (B9). The searches below cover what it does not, and code that no screen shows yet.
+
 ## Contents
 
 - [Static sweep](#static-sweep)
@@ -96,7 +98,8 @@ count 'K3 boolean controls' '<(Switch|Toggle|Checkbox)|type="checkbox"|role="swi
 | B3 | For each place that opens a dialog, list what may already be open there. |
 | B4 | `grep -rnE '<img' "$DIR" \| grep -vE 'width=\|aspect-'` finds images with no reserved size on the same line. |
 | B5 | Follow a failed request to the screen it ends on. Does it look empty? |
-| B9 | Follow each filter, search and tab state. Does it ever reach `URLSearchParams`, `history` or the router? |
+| B9 | Follow each filter, sort, tab and ID search. Does it ever reach `URLSearchParams`, `history` or the router? Then the reverse: does free text that may hold a name or email reach the URL? It must not. |
+| B8 | List every animation and transition. If there is one, look for `prefers-reduced-motion`. If there is none, its absence is not a finding. |
 | K1 | Count filled buttons per rendered view, not per file. |
 
 ## Tells only the screen shows
@@ -115,7 +118,9 @@ Go through these with the product open. None of them can be judged from code.
 - Color that varies for variety (C3), boxes in boxes (C5).
 - Gray lines that say the title again (M1), and headings that do not tell you what is under them (M2).
 - A delete, payment or export that hides its scope or consequence (M10). Compare the words with the handler.
-- Any of the three generated looks in [color.md](color.md): purple, beige, or neutral cards with one accent.
+- Any of the four generated looks in [color.md](color.md): purple glow, beige serif, white cards with one blue accent, or blue-gray bars with a single red. For the fourth, ask what information or structure on the screen belongs only to this product. A different accent color is not an answer.
+- Fewer than five full rows of the main list at 1440×900 on an Operate screen, or a count with no way to the items behind it ([first-screen budget](layout-spacing.md#first-screen-budget-operate)).
+- A chart that colors its only series, joins hourly counts with a line, hides rare failures at the bottom of a large scale, or counts retrying as success (C3).
 - Cover the logo. Could it be any product in any category? Then it is still a template, however clean.
 
 ## False positives
@@ -123,7 +128,8 @@ Go through these with the product open. None of them can be judged from code.
 | Hit | Fine when |
 | --- | --- |
 | `border-left` | Blockquote, timeline rail, current menu item, table rule, calendar category |
-| `linear-gradient` | Scroll fade, neutral scrim over a photo, chart scale, skeleton shimmer |
+| `blink`, `Blink` | The font name `BlinkMacSystemFont`. It is not an animation |
+| `linear-gradient` | Scroll fade, hatching that marks a data series, neutral scrim over a photo, chart scale, skeleton shimmer |
 | `1px, transparent 1px` | Drawing canvas, chart, floor plan |
 | `Inter`, `lucide` | Someone chose it and it suits the product. Ask before replacing |
 | `#FAF7F2`, `#D97757` | It is the brand's own palette |

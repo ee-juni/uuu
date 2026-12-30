@@ -1,5 +1,6 @@
 # Review checklist, score and report
 
+- [Rounds](#rounds)
 - [Coverage before you score](#coverage-before-you-score)
 - [Three people walk through it](#three-people-walk-through-it)
 - [Score out of 24](#score-out-of-24)
@@ -7,13 +8,21 @@
 - [Regression check](#regression-check)
 - [Report template](#report-template)
 
+## Rounds
+
+**Audit once, fix in one batch, verify once.** Collect every finding before the first edit, so one batch can cover them all.
+
+- Go another round only if Verify finds a [blocker](#blockers). Fix that blocker and check that one thing.
+- Anything else Verify turns up goes under Left alone, with "found in verify, not a blocker" and the fix you would make. Then stop.
+- Do not add widths, themes or states during Verify that the audit did not have.
+
 ## Coverage before you score
 
 Mark each cell seen, or list it under Not checked. Never mark a cell from memory of the code.
 
 | | Look at |
 | --- | --- |
-| Widths | 375, 768, 1280 and 1920 for the web. 320 for overflow. The real device sizes for native apps. If analytics or the user name other sizes, use those |
+| Widths | 375, 768 and 1280 for the web. Operate screens also at 1440×900, for the [first-screen budget](layout-spacing.md#first-screen-budget-operate). 320 for overflow only, checked by `scripts/lint.mjs`. The real device sizes for native apps. If analytics or the user name other sizes, such as 1920, use those |
 | Themes | Light and dark, if the product has both |
 | Text | 200% zoom on the web, the largest text setting on native |
 | Data | None yet, one item, many items, a very long name, a missing optional field, a large number, a negative number |
@@ -40,7 +49,7 @@ Six dimensions, 0 to 4 each. Every score needs a reason: the worst thing found, 
 
 | Dimension | 0 | 2 | 4 | Rules |
 | --- | --- | --- | --- | --- |
-| Task | The main task is blocked or interrupted | It works, with detours or competing actions | Direct, controls where people expect them | K1, K4, K11, L6, L9, B1, B3 |
+| Task | The main task is blocked or interrupted | It works, with detours or competing actions | Direct, controls where people expect them | K1, K4, K11, L6, L9, B1, B3, first-screen budget |
 | Truth | Errors shown as empty, invented numbers or promises | Mostly true, some vague errors or hidden consequences | Every number, state and label is real and specific | M5, M6, M7, M8, M10, B6, K8, K9 |
 | States | Only the happy path exists | Most states exist, some jump or look unrelated | Every state is designed, stable and reachable | B2, B4, B5, B7, B8, B9, L8 |
 | Access | Unusable by keyboard, screen reader or with large text | Usable with gaps | Named, ordered, visible focus, enough contrast, scales | K12, C3, T6, M7 |
@@ -112,15 +121,18 @@ Every line that went missing is either restored, or listed in the report with th
 
 Then:
 
-- [ ] Same widths, themes and states as the audit, looked at again
+- [ ] Same widths, themes and states as the audit, looked at again, once
+- [ ] `node <skill folder>/scripts/lint.mjs <file or URL> --mode <mode>` run again. Each flag left is a blocker to fix, or is explained under Left alone
 - [ ] [Audit snippet](layout-spacing.md#audit-snippet) run again, near misses gone or explained
 - [ ] Every changed control used once with a pointer and once with a keyboard
 - [ ] Every link opened, every form submitted with good and bad input
-- [ ] Reload, Back and a shared link tested where B9 applies
+- [ ] Reload, Back and a shared link tested where B9 applies: filter, sort, tab and ID search survive, and no private free text reaches the URL
+- [ ] `prefers-reduced-motion` handled if the page has any animation or transition. A page with no motion needs no rule (B8)
+- [ ] On Operate screens, five full rows at 1440×900, and every summary count leads to its items or states its scope
 - [ ] The project's own lint, type check, build and tests run, with the result written down
 - [ ] Code that only served deleted UI removed as well
 - [ ] New copy checked against what the code does
-- [ ] The three generated looks in [color.md](color.md) checked, so one template did not replace another
+- [ ] The four generated looks in [color.md](color.md) checked, so one template did not replace another, and the detail only this product would have is information or structure, not an accent color
 
 ## Report template
 
@@ -150,7 +162,7 @@ Copy changed
 - <file:line> "<old>" -> "<new>"
 
 Left alone
-- <what> because <the user chose it | it carries meaning | brand>
+- <what> because <the user chose it | it carries meaning | brand | found in verify, not a blocker>
 
 Ask first
 - <what> -> <proposed change, and what it would change for people>

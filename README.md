@@ -13,7 +13,7 @@ npx skills add ee-juni/uuu
 
 It looks for decoration with no meaning, text nobody needs, edges that almost line up, screens that do not match, and states nobody opened.
 
-It covers web apps, landing pages, dashboards, forms, mobile apps, mockups and UI copy. The skill is Markdown only and has no dependencies.
+It covers web apps, landing pages, dashboards, forms, mobile apps, mockups and UI copy. The instructions are Markdown. A small Node script, `scripts/lint.mjs`, measures a rendered page; it is optional, and the skill works without it.
 
 ## Install
 
@@ -71,6 +71,8 @@ The agent names the surface mode first, because a landing page and a dashboard n
 | Read | Docs, article, help, changelog | The text |
 | Experience | Portfolio, gallery, game | The work itself |
 
+When it builds a new screen, it reads only [build.md](skills/uuu/references/build.md), a short file with the mode rules, starting tokens, the first-screen budget and the truth rules. The other reference files are for auditing or restyling a screen that already exists.
+
 Then it works in three steps:
 
 1. **Audit.** Open the screens at real widths, in both themes and in their empty, loading and error states. Measure edges and gaps, then score the result out of 24.
@@ -85,6 +87,42 @@ The audit also opens the states that a screenshot of the main screen leaves out:
   <source media="(prefers-color-scheme: dark)" srcset="assets/rules-dark.png">
   <img src="assets/rules.png" width="1200" alt="Three before and after pairs. Errors, rule M7: 'Oops! Something went wrong' becomes 'Pickup text not sent. Marek Lind has no mobile number' with an Add number button. Dialogs, rules M5 and M10: 'Are you sure?' with No and Yes becomes 'Delete Marek Lind? This also deletes 4 past repairs forever' with Cancel and Delete customer. Failed loads, rule B5: 'Nothing here yet!' becomes 'Could not load repairs. Nothing was changed' with a Try again button.">
 </picture>
+
+## Lint
+
+`scripts/lint.mjs` opens a page in a browser and measures what a script can measure: purple hues, gradients and glows, the number of font sizes, numeric columns, badges in rows, filled buttons, rows on the first screen, emoji, sparkles, hype words, reduced motion, sideways overflow, and whether a filter survives a reload.
+
+```bash
+node skills/uuu/scripts/lint.mjs index.html --mode operate --quiet
+```
+
+It needs Node and a browser driver: `playwright-core`, `playwright`, `puppeteer-core` or `puppeteer`, plus Chrome or Chromium. If the driver is installed globally, set `NODE_PATH` to that folder. `CHROME_PATH` points at a specific browser. Without a driver it checks the source only and says so.
+
+- `--mode` is `operate`, `persuade`, `read` or `experience`. It sets the limits for font sizes and first-screen rows.
+- `--quiet` prints only the flags and one line of counts.
+- `--json` prints the full result as JSON.
+- `--help` lists the rest.
+
+The skill runs it with `--quiet` once after the batched fix and once at verify. A flag is a lead, not a verdict: some have a good reason to stay.
+
+## Results
+
+Version 2 was compared with version 1 and with no skill on two operations dashboards, each built as one HTML file. Each arm built each dashboard five times, so each arm has 10 pages. Claude Opus 5.6 at high effort built every page and judged them blind, with Codex delegation and other skills switched off.
+
+| | v2 | v1 | No skill |
+| --- | ---: | ---: | ---: |
+| Blind score, out of 24 | 22.1 | 19.4 | 16.1 |
+| Lint flags per page | 0.0 | 0.8 | 2.6 |
+| Full rows on the first screen at 1440×900 | 7.8 | 5.0 | 5.3 |
+| Cost per page | $2.02 | $2.27 | $1.58 |
+
+v2 scored 2.7 points above v1 and cost 11% less. It was not faster: wall time was about the same as v1. A v2 page ranked first in all six judging batches.
+
+Limits: the same model built and judged the pages, and the judge's rubric asks for some of the targets v2 teaches. Only single-file HTML dashboards were tested, with 10 pages per arm. Version 2.1 fixes faults found in those pages, mainly summary sentences that did not match the data. It passed a smoke test of two pages, but it has not been through the same blind comparison.
+
+## Roadmap: static lint (v3)
+
+`scripts/lint.mjs` checks the rendered page. A later version may also check source code while the agent writes it, for rules such as gradients, sparkle icons, arrows on buttons and separator characters. Two projects are references for that idea: [jakubkrehel/outtrue](https://github.com/jakubkrehel/outtrue), a set of design lint rules for Oxlint and ESLint, and the [Fluid Functionalism Guardrails](https://www.fluidfunctionalism.com/docs/guardrails). Nothing in uuu is taken from them yet.
 
 ## Checklist
 

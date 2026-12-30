@@ -239,13 +239,24 @@ After:
 
 Name the properties you animate. `transition: all` animates things you did not mean to.
 
+**Reduced motion is conditional.** If the page has any animation or transition, including a spinner or smooth scrolling, `prefers-reduced-motion` is required. If it has none, there is nothing to reduce: do not add an empty media query, and do not report its absence.
+
 **Leave it when:** the motion explains a change the person caused, or motion is the work itself on an Experience page. Then content still has to be visible without scripts, and reduced motion still has to be respected.
 **Source:** rule 38 (Part 4).
 
-## B9. Filters, search and tabs live in the URL
+## B9. Filters, sort, tabs and ID search live in the URL
 
 **Tell:** filter a list, reload, and the filter is gone. A shared link opens the unfiltered page. Back leaves the page entirely.
 **Fix:** the URL holds the state. Read it on load, write it on change, and handle Back. Use the router's own search-parameter API when the project has one.
+
+| State | In the URL |
+| --- | --- |
+| Filter, sort, tab, page | Yes |
+| Search by a non-private identifier: event ID, order ID, SKU | Yes |
+| Free-text search that may hold a name, email, phone number, address or health detail | **Never.** Keep it in the page, and in `sessionStorage` if it has to survive a reload |
+| One box that takes both | Only when the text matches the identifier's format |
+
+A URL ends up in history, server logs, referrers and shared screenshots.
 
 Before:
 
@@ -256,7 +267,8 @@ let filters = { dogs: "", max: "" };
 After:
 
 ```js
-const FILTER_KEYS = ["dogs", "max", "tab"];
+const FILTER_KEYS = ["dogs", "max", "tab", "booking"];
+const isBookingId = (text) => /^BK-\d{4,}$/.test(text);
 
 function readFilters() {
   const params = new URLSearchParams(location.search);
@@ -271,6 +283,11 @@ function writeFilter(key, value, { replace = false } = {}) {
   render(readFilters());
 }
 
+function search(text) {
+  writeFilter("booking", isBookingId(text) ? text : "", { replace: true });
+  showMatches(text); // a guest's name filters the list and never reaches the URL
+}
+
 addEventListener("popstate", () => render(readFilters()));
 render(readFilters());
 ```
@@ -279,5 +296,5 @@ Use `replace: true` while someone types in a search box, so Back does not step t
 
 Test: filter, reload, copy the link to a private window, press Back twice.
 
-**Leave it when:** the product has no URLs. A native app restores the view the person left. On the web, never put names, emails, health details or other private text in a URL. It ends up in history, logs and shared screenshots.
+**Leave it when:** the product has no URLs. A native app restores the view the person left. A private free-text query that is lost on reload is correct, not a finding.
 **Source:** rule 43 (Part 5).

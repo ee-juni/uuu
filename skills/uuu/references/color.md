@@ -2,15 +2,18 @@
 
 Each rule has a tell, a fix, a before and after, and the case where you leave it alone. "Source" numbers are the 50 rules of @gkurttech's series.
 
-There are three generated looks, and a fix for one often lands in the next:
+There are four generated looks, and a fix for one often lands in the next:
 
 | Look | Markers |
 | --- | --- |
 | The purple one | violet to pink gradients, glows, gradient text, blurred blobs, glass, sparkles |
 | The beige one | cream page, terracotta button, serif on headings only |
 | The neutral one | white cards with hairline gray borders, a single blue or black accent, every row led by an icon on a tinted tile |
+| The muted one | neutral blue-gray bars and text with a single red accent, a flat KPI strip on top, nothing else to remember it by |
 
-After any color change, compare the result with all three. Cover the logo: if the screen could belong to a bank, a gym and a to-do app equally well, it is still a template.
+After any color change, compare the result with all four. Cover the logo: if the screen could belong to a bank, a gym and a to-do app equally well, it is still a template.
+
+The fourth look is where careful work ends up, because following C1 to C3 leads straight to it. The colors are not the fault, so another accent is not the fix. What is missing is something only this product would show. Take it from **information or structure**: a note on the chart that names the cause of the failures, the one metric this trade reads first placed in the row, a shortcut past the step people repeat. In the five-line direction, "one small detail only this product would have" is never answered with a color.
 
 ## C1. No glows, gradients or colored shadows
 
@@ -93,8 +96,37 @@ After:
 
 The words carry the meaning too, so it survives color blindness and grayscale. Keep routine destructive actions neutral in a list. Red "Remove" links on every row look like a list of failures.
 
-**Leave it when:** the color is the data: chart series, calendar categories, map layers, product swatches. A brand color on the shell of a Persuade or Experience page is identity, not noise.
-**Source:** rule 24 (Part 3). The note on destructive actions is from gwevans/skills.
+### Charts
+
+Color is the data **only when it separates two or more categories**. A single series has nothing to tell apart, so it stays neutral however large it is.
+
+| Case | Do |
+| --- | --- |
+| One series: volume, totals, traffic | Neutral. Not the accent, not the library's first swatch |
+| Volume plus a problem | Volume neutral, meaning color on the failure series only |
+| Two or more real categories | One color each, told apart in grayscale too, labeled on the chart where there is room |
+| Failures are rare next to the total | Their own track or scale, on the same time axis. Three failures on a scale of 400 cannot be seen |
+| Counts per hour, day or other bucket | Bars or dots. Never join separate buckets with a line: it draws values that do not exist |
+| Retrying, pending, in progress | Their own series and label. Never merged into success, as in "Delivered or retrying" |
+
+Before:
+
+```css
+.volume { fill: #257de0; }                /* the charting skill's first swatch */
+.failed { stroke: #d33; fill: none; }     /* a line across hourly counts, flat on the volume scale */
+```
+
+After:
+
+```css
+.volume       { fill: var(--data); }      /* neutral bars */
+.failed-track { fill: var(--problem); }   /* bars on their own scale, under the volume */
+```
+
+**When another skill is active too**, such as `dataviz`, or a charting library brings its own theme: it decides chart form, geometry and accessibility. **The color rules here take precedence for color.** Never copy a skill's sample palette or default blue. If its contrast or color-blindness check fails on your colors, change the lightness or add a label or shape, and keep the roles. What the user or the brand chose still beats both.
+
+**Leave it when:** the color is the data, telling two or more categories apart: several chart series, calendar categories, map layers, product swatches. A brand color on the shell of a Persuade or Experience page is identity, not noise.
+**Source:** rule 24 (Part 3). The note on destructive actions is from gwevans/skills. The chart rules come from comparing six generated dashboards.
 
 ## C4. No colored left borders
 
