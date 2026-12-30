@@ -100,6 +100,7 @@ These projects shaped the rest:
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | The four surface modes |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | A quality floor that does not bend, and honest empty slots in place of invented content |
 | [rileycx/better-microcopy](https://github.com/rileycx/better-microcopy) | 0BSD | Keeping information that changes a decision, and writing the button label first |
+| [agnogad/i-dont-know-design](https://github.com/agnogad/i-dont-know-design) (idnd) by agnogad | MIT | Indirectly, through unslop-anything: the fix-cost ladder behind "take the cheapest fix that solves the cause" |
 
 The ideas from heydamir/unslop were adapted and rewritten in new words for this skill. Damir Sokolovsky does not endorse uuu.
 
