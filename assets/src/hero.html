@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uuu before and after</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") ?? "light";</script>
+<link rel="stylesheet" href="figure.css">
+<style>
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+.sides h2 { font-size: 20px; line-height: 28px; font-weight: 700; }
+.window { position: relative; height: 650px; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; }
+
+.slop { background: #f8f7ff; color: #1e1b4b; font: 400 14px/20px Inter; }
+.slop .id { --tag: #111111; --on-tag: #ffffff; position: absolute; box-shadow: 0 0 0 2px #ffffff; color: var(--on-tag); font-size: 14px; line-height: 22px; }
+.slop .actions .id, .slop .row .id { position: static; flex: none; }
+.slop .bar { display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 20px; background: #ffffff; border-bottom: 1px solid #ede9fe; font-size: 13px; font-weight: 500; }
+.slop .bar strong { margin-right: auto; font-size: 15px; font-weight: 700; }
+.slop .banner { position: relative; margin: 16px 16px 0; padding: 18px 22px 20px; border-radius: 20px; background: linear-gradient(110deg, #6d28d9, #a855f7 55%, #ec4899); box-shadow: 0 8px 28px rgb(168 85 247 / .5); color: #ffffff; }
+.slop .pill { display: inline-block; padding: 3px 11px; border: 1px solid rgb(255 255 255 / .4); border-radius: 99px; background: rgb(255 255 255 / .2); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; }
+.slop h3 { margin-top: 8px; font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -.02em; }
+.slop .banner p { margin-top: 2px; opacity: .92; }
+.slop .actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.slop .actions button { height: 36px; padding: 0 16px; border-radius: 99px; font-size: 14px; font-weight: 600; }
+.slop .actions button:first-of-type { background: #ffffff; color: #7c3aed; }
+.slop .actions button:last-of-type { background: #1e1b4b; color: #ffffff; }
+.slop .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 25px 0 16px; }
+.slop .stat { position: relative; padding: 11px 12px; border-left: 4px solid; border-radius: 12px; background: #ffffff; box-shadow: 0 2px 10px rgb(109 40 217 / .12); }
+.slop .stat b { display: block; color: #1e1b4b; font-size: 20px; line-height: 26px; font-weight: 800; }
+.slop .stat small { color: #6b7280; font-size: 12px; line-height: 16px; }
+.slop .list { position: relative; margin: 16px 16px 0; padding: 12px 12px 10px; border: 1px solid #ddd6fe; border-radius: 16px; background: #ffffff; }
+.slop .list h4 { margin-left: 9px; font-size: 17px; line-height: 22px; font-weight: 700; }
+.slop .list > p { margin-left: 3px; color: #6b7280; font-size: 12px; line-height: 18px; }
+.slop .row { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px; border: 1px solid #ede9fe; border-radius: 12px; background: #faf9ff; }
+.slop .row i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-style: normal; font-size: 17px; }
+.slop .row div { flex: 1; min-width: 0; }
+.slop .row .fit { flex: none; }
+.slop .row .badge { margin-left: auto; }
+.slop .row b { display: block; font-weight: 600; }
+.slop .row small { display: block; color: #6b7280; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.slop .badge { padding: 2px 9px; border-radius: 99px; font-size: 11px; line-height: 18px; font-weight: 600; }
+.slop .row button { padding: 5px 12px; border-radius: 99px; background: linear-gradient(90deg, #7c3aed, #ec4899); color: #ffffff; font-size: 12px; line-height: 18px; font-weight: 600; }
+.slop .more { display: block; margin: 8px auto 0; color: #7c3aed; font-size: 13px; line-height: 20px; font-weight: 600; }
+
+.uuu { display: grid; grid-template: 53px 1fr / 116px 1fr; background: var(--shell); }
+.uuu header { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--outline); }
+.uuu header strong { margin-right: auto; font-weight: 600; letter-spacing: -.01em; }
+.uuu nav { padding: 16px 5px 0 6px; border-right: 1px solid var(--outline); }
+.uuu nav ul { display: grid; gap: 2px; }
+.uuu nav li { display: flex; align-items: center; gap: 8px; height: 32px; padding-left: 6px; border-radius: 6px; color: var(--secondary); }
+.uuu nav [aria-current] { background: var(--selected); color: var(--text); font-weight: 500; }
+.uuu nav svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.uuu main { display: flex; flex-direction: column; padding: 16px 12px 12px; background: var(--surface); }
+.uuu h3 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.03em; }
+.uuu .summary { display: flex; justify-content: space-between; margin: 8px 0 16px; color: var(--secondary); font-size: 13px; }
+.uuu .status { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.uuu .status svg { flex: none; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.uuu .status .fill { fill: currentColor; stroke: none; }
+.uuu .status.late { color: var(--attention); font-weight: 500; }
+.uuu .sheet { flex: 1; overflow: hidden; border: 1px solid var(--outline); border-radius: 6px; box-shadow: var(--shadow); }
+.uuu table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
+.uuu th { height: 37px; background: var(--band); color: var(--secondary); font-size: 13px; font-weight: 400; text-align: left; }
+.uuu td { height: 68px; border-top: 1px solid var(--rule); }
+.uuu tr > :first-child { padding-left: 12px; }
+.uuu tr > :last-child { padding-right: 12px; }
+.uuu td b { display: block; font-weight: 500; }
+.uuu td span { margin-top: 2px; color: var(--secondary); font-size: 13px; }
+.uuu td > span:not(.status) { display: block; }
+.uuu .number { text-align: right; }
+.uuu .number, .uuu .due { font-variant-numeric: tabular-nums; }
+.uuu tfoot td { height: 44px; background: var(--band); color: var(--secondary); }
+.uuu tfoot .number { color: var(--text); font-weight: 600; }
+
+.legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 32px; margin-top: 12px; }
+.legend li { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.note { display: flex; justify-content: space-between; margin-top: 24px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="sides">
+<h2>Before</h2>
+<h2>After</h2>
+
+<section class="window slop">
+  <div class="bar"><strong>🚲 Harbor Street Cycles</strong><span>🔧 Repairs</span><span>👥 Customers</span><span>📦 Parts</span></div>
+  <div class="banner">
+    <span class="pill">✨ YOUR WORKSHOP, REIMAGINED</span><span class="id" style="left:268px;top:20px">M4</span>
+    <h3>Good morning, Sam! 👋</h3><span class="id" style="left:352px;top:58px">M9</span>
+    <p>Supercharge your day with seamless repairs.</p><span class="id" style="left:352px;top:92px">M3</span>
+    <div class="actions"><button>✨ Magic Texts</button><span class="id">K6</span><button>Add New →</button><span class="id">K7</span></div>
+    <span class="id" style="right:16px;top:20px">C1</span>
+  </div>
+  <div class="stats">
+    <div class="stat" style="border-color:#8b5cf6"><b>🚀 10,000+</b><small>Happy riders</small><span class="id" style="right:9px;bottom:9px">M6</span></div>
+    <div class="stat" style="border-color:#ec4899"><b>⭐ 99.9%</b><small>Satisfaction</small><span class="id" style="left:-42px;top:-11px">C4</span></div>
+    <div class="stat" style="border-color:#f59e0b"><b>🔥 6</b><small>Repairs today</small><span class="id" style="right:-18px;top:22px">L1</span></div>
+  </div>
+  <div class="list">
+    <h4>Keep the wheels turning</h4><p>View and manage all of your repairs below.</p>
+    <span class="id" style="left:234px;top:12px">M2</span>
+    <div class="row"><i style="background:#ede9fe">🔧</i><div class="fit"><b>Trek FX 2 · 10am</b><small>Brake pads · Dana Whitlock · Hook 3 | $84</small></div><span class="id">T7</span><span class="badge" style="background:#d1fae5;color:#047857">Ready</span><button>View →</button></div>
+    <div class="row"><i style="background:#fce7f3">⚙️</i><div><b>Brompton C Line · 11:30 AM</b><small>Hub gear service · Ines Okafor · Hook 11 | $126.5</small></div><span class="badge" style="background:#d1fae5;color:#047857">Ready</span><button>View →</button></div>
+    <div class="row"><i style="background:#fef3c7">🛠️</i><div><b>Giant Talon 1 · 1pm</b><small>Fork seals · Marek Lind · Hook 7 | $145</small></div><span class="id">K2</span><span class="badge" style="background:#fef3c7;color:#b45309">Waiting</span><button>View →</button></div>
+    <button class="more">View all 6 repairs →</button>
+  </div>
+</section>
+
+<section class="window uuu">
+  <header><strong>Harbor Street Cycles</strong><button class="quiet">Draft pickup texts</button><button class="filled">Add repair</button></header>
+  <nav>
+    <ul>
+      <li aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 4.6 11.4 6.8H9.2V4.6l2.2-2.2a4 4 0 0 0-5.1 5.1l-3.7 3.7a1.55 1.55 0 0 0 2.2 2.2l3.7-3.7a4 4 0 0 0 5.1-5.1z"/></svg>Repairs</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.75"/><path d="M2.75 13.75a5.25 4.25 0 0 1 10.5 0"/></svg>Customers</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.5 4.75v6.5L8 14.25l-5.5-3v-6.5zM2.5 4.75 8 7.75l5.5-3M8 7.75v6.5"/></svg>Parts</li>
+    </ul>
+  </nav>
+  <main>
+    <h3>6 repairs due today</h3>
+    <div class="summary"><span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="fill" cx="5" cy="5" r="5"/></svg>2 ready</span><span class="status late"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="fill" cx="5" cy="5" r="5"/></svg>1 waiting for part</span><span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.375"/><path class="fill" d="M5 2a3 3 0 0 1 0 6z"/></svg>1 on the stand</span><span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.375"/></svg>2 not started</span></div>
+    <div class="sheet">
+      <table>
+        <colgroup><col style="width:89px"><col><col style="width:144px"><col style="width:69px"></colgroup>
+        <thead><tr><th>Due</th><th>Bike</th><th>Repair</th><th class="number">Estimate</th></tr></thead>
+        <tbody>
+          <tr><td class="due">10:00 AM<span>Hook 3</span></td><td><b>Trek FX 2</b><span>Dana Whitlock</span></td><td>Brake pads<span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="fill" cx="5" cy="5" r="5"/></svg>Ready</span></td><td class="number">$84.00</td></tr>
+          <tr><td class="due">11:30 AM<span>Hook 11</span></td><td><b>Brompton C Line</b><span>Ines Okafor</span></td><td>Hub gear service<span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="fill" cx="5" cy="5" r="5"/></svg>Ready</span></td><td class="number">$126.50</td></tr>
+          <tr><td class="due">1:00 PM<span>Hook 7</span></td><td><b>Giant Talon 1</b><span>Marek Lind</span></td><td>Fork seals<span class="status late"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="fill" cx="5" cy="5" r="5"/></svg>Waiting for part</span></td><td class="number">$145.00</td></tr>
+          <tr><td class="due">3:00 PM<span>Hook 2</span></td><td><b>Surly Cross-Check</b><span>Joan Pereira</span></td><td>New chain, cassette<span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.375"/><path class="fill" d="M5 2a3 3 0 0 1 0 6z"/></svg>On the stand</span></td><td class="number">$112.00</td></tr>
+          <tr><td class="due">4:30 PM<span>Hook 9</span></td><td><b>Cube Touring</b><span>Theo Brandt</span></td><td>Rear wheel true<span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.375"/></svg>Not started</span></td><td class="number">$35.00</td></tr>
+          <tr><td class="due">5:30 PM<span>Hook 14</span></td><td><b>Kona Dew</b><span>Aiko Mori</span></td><td>Full service<span class="status"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.375"/></svg>Not started</span></td><td class="number">$98.00</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Estimated total</td><td class="number">$600.50</td></tr></tfoot>
+      </table>
+    </div>
+  </main>
+</section>
+</div>
+<p class="note"><span>Rules broken in the before screen</span><span>Made-up shop, sample data</span></p>
+<ul class="legend">
+  <li><span class="id">M4</span>Pill above the title</li>
+  <li><span class="id">M9</span>Greeting</li>
+  <li><span class="id">M3</span>Hype words</li>
+  <li><span class="id">C1</span>Gradient and glow</li>
+  <li><span class="id">K6</span>Sparkle icon</li>
+  <li><span class="id">K7</span>Arrow on a button</li>
+  <li><span class="id">M6</span>Invented numbers</li>
+  <li><span class="id">C4</span>Colored left stripes</li>
+  <li><span class="id">L1</span>Edges almost line up</li>
+  <li><span class="id">M2</span>Heading names nothing</li>
+  <li><span class="id">T7</span>Dots and bars between facts</li>
+  <li><span class="id">K2</span>Badge on every row</li>
+</ul>
+</body>
+</html>

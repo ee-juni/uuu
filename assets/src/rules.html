@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uuu rules in errors, dialogs and failed loads</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") ?? "light";</script>
+<link rel="stylesheet" href="figure.css">
+<style>
+.pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.pairs h2 { display: flex; align-items: center; gap: 8px; height: 28px; font-size: 20px; font-weight: 700; }
+.pairs h2 .id:last-of-type { margin-right: 4px; }
+.pairs h3 { margin: 16px 0 8px; color: var(--muted); font-size: 16px; line-height: 24px; font-weight: 400; }
+.panel { height: 176px; border: 1px solid var(--edge); border-radius: 10px; }
+.panel h4 { font-weight: 700; }
+.actions { display: flex; gap: 8px; }
+
+.slop { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; color: #1e1b4b; font: 400 14px/20px Inter; text-align: center; }
+.slop h4 { font-size: 18px; line-height: 26px; }
+.slop p { margin-top: 4px; color: #6b7280; }
+.slop .actions { margin-top: 16px; }
+.slop button { height: 34px; padding: 0 20px; border-radius: 99px; background: #7c3aed; color: #ffffff; font-weight: 600; }
+.slop button.outline { background: #ffffff; color: #7c3aed; box-shadow: inset 0 0 0 1px #c4b5fd; }
+
+.uuu { display: flex; flex-direction: column; overflow: hidden; border-color: var(--outline); background: var(--surface); box-shadow: var(--shadow); }
+.uuu h4 { padding: 28px 24px 0; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; }
+.uuu p { padding: 4px 24px 0; color: var(--secondary); font-size: 16px; line-height: 24px; }
+.uuu .actions { justify-content: flex-end; margin-top: auto; padding: 12px; border-top: 1px solid var(--rule); background: var(--band); }
+.uuu .filled.delete { background: var(--danger); color: #ffffff; }
+</style>
+</head>
+<body>
+<div class="pairs">
+  <h2><span class="id">M7</span>Errors</h2>
+  <h2><span class="id">M5</span><span class="id">M10</span>Dialogs</h2>
+  <h2><span class="id">B5</span>Failed loads</h2>
+
+  <h3>Before</h3><h3>Before</h3><h3>Before</h3>
+  <div class="panel slop"><h4>Oops! 😕</h4><p>Something went wrong. Please try again later.</p><div class="actions"><button>OK</button></div></div>
+  <div class="panel slop"><h4>Are you sure?</h4><p>This action cannot be undone.</p><div class="actions"><button class="outline">No</button><button>Yes</button></div></div>
+  <div class="panel slop"><h4>📭 Nothing here yet!</h4><p>Your repairs will show up here.</p><div class="actions"><button>Get started →</button></div></div>
+
+  <h3>After</h3><h3>After</h3><h3>After</h3>
+  <div class="panel uuu"><h4>Pickup text not sent</h4><p>Marek Lind has no mobile number.</p><div class="actions"><button class="filled">Add number</button></div></div>
+  <div class="panel uuu"><h4>Delete Marek Lind?</h4><p>This also deletes 4 past repairs forever.</p><div class="actions"><button class="quiet">Cancel</button><button class="filled delete">Delete customer</button></div></div>
+  <div class="panel uuu"><h4>Could not load repairs</h4><p>Nothing was changed.</p><div class="actions"><button class="filled">Try again</button></div></div>
+</div>
+</body>
+</html>
