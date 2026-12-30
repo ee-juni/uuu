@@ -1,0 +1,13 @@
+{
+  "name": "uuu",
+  "description": "Audits, fixes and verifies user interfaces that look generic or AI-generated, using a 52-item checklist.",
+  "version": "1.0.0",
+  "author": {
+    "name": "J. Lee",
+    "url": "https://github.com/ee-juni"
+  },
+  "homepage": "https://github.com/ee-juni/uuu",
+  "repository": "https://github.com/ee-juni/uuu",
+  "license": "MIT",
+  "keywords": ["ui", "design", "frontend", "microcopy", "review"]
+}

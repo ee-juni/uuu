@@ -1,0 +1,15 @@
+{
+  "name": "uuu",
+  "description": "The uuu skill for reviewing and fixing user interfaces.",
+  "owner": {
+    "name": "J. Lee",
+    "url": "https://github.com/ee-juni"
+  },
+  "plugins": [
+    {
+      "name": "uuu",
+      "source": "./",
+      "description": "Audits, fixes and verifies user interfaces that look generic or AI-generated, using a 52-item checklist."
+    }
+  ]
+}
