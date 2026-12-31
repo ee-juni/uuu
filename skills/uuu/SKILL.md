@@ -5,9 +5,7 @@ description: "Build, review, audit, restyle or de-slop any user interface so it 
 
 # uuu: ultimate UI unslop
 
-Generated interfaces fail in predictable ways: decoration with no meaning, text nobody needs, edges that almost line up, screens that do not match, and states nobody opened. The remedy is always the same. Remove what is not useful, make the rest consistent, and make it fit this product and no other.
-
-A clean screen that could belong to any product is not finished. It is the next template.
+Generated interfaces fail in predictable ways: decoration with no meaning, text nobody needs, edges that almost line up, screens that do not match, and states nobody opened. The remedy is always the same. Remove what is not useful, make the rest consistent, and make it fit this product and no other. A clean screen that could belong to any product is not finished. It is the next template.
 
 **Building something new? Read only [references/build.md](references/build.md)**, then go to [Building new](#building-new). It holds everything a new screen needs. Open one other reference only when a specific edge case blocks you. The other eight are for auditing or restyling a UI that exists: read them all for a full audit.
 
@@ -47,7 +45,7 @@ Asked only to review? Do the audit, report, and stop. Asked to build something n
 1. **Scope it.** Write down the main task (two at most) and the screens it crosses. If the user named screens, use those. Do not sweep the whole product unasked.
 2. **Read the project's own rules.** Tokens, shared components, style guide, brand, and earlier decisions on record.
 3. **Walk it as three people** before running any search: a newcomer, a person in a hurry, and someone on a screen reader or the largest text. Method in [review-checklist.md](references/review-checklist.md#three-people-walk-through-it).
-4. **Open every screen in scope.** Widths 375, 768 and 1280, or the ones its users have, plus 1440×900 on Operate screens. Light and dark, 200% zoom.
+4. **Open every screen in scope.** Widths 375, 768 and 1280, or the ones its users have, plus 1440×900 on Operate screens. Light and dark, 200% zoom. Scroll each one to the end at real window height.
 5. **Open the states nobody screenshots.** Empty for the first time, loading, filtered to nothing, failed load, failed save, form error, one item, many items, very long text.
 6. **Put the screens side by side** at one width. Titles, row heights, buttons, margins and capitalization that differ only show up this way.
 7. **Measure.** Run `node <this folder>/scripts/lint.mjs <file or URL> --mode <mode> --quiet` once, as the baseline, for hues, glows, type sizes, number columns, badges, filled buttons, first-screen rows, hype, motion, 320px overflow and filters lost on reload (it uses one filter on the page). Run the [audit snippet](references/layout-spacing.md#audit-snippet) for what `getBoundingClientRect` shows: near-miss edges, phantom gaps, uneven stacks, wrong inner corners.
@@ -104,7 +102,7 @@ Each ID is a heading in the linked file, with a before and after and a "Leave it
 
 ### Words: [microcopy.md](references/microcopy.md)
 
-- [ ] **M1** No helper text that repeats the label
+- [ ] **M1** No helper text that repeats the label. Each value or status in one section, not several
 - [ ] **M2** Headings name the thing: Files, Storage, Backups
 - [ ] **M3** No hype: seamless, effortless, supercharge, elevate, cutting-edge, game-changing, unlock
 - [ ] **M4** No eyebrow or pill above a headline
@@ -135,7 +133,7 @@ Each ID is a heading in the linked file, with a before and after and a "Leave it
 - [ ] **K8** Real photos or an honest empty slot, never a drawn stand-in
 - [ ] **K9** Famous brands as a grid of official logo buttons, with accessible names
 - [ ] **K10** Numbers only on real steps
-- [ ] **K11** Second pass that only deletes: banners, KPI tiles, unused filters
+- [ ] **K11** Second pass that only deletes: banners, KPI tiles, unused filters. Long side lists: a computed summary, a few rows, a way to the rest
 - [ ] **K12** Real buttons and links, visible focus, every control has a name
 
 ### Layout and spacing: [layout-spacing.md](references/layout-spacing.md)
@@ -192,9 +190,10 @@ Each ID is a heading in the linked file, with a before and after and a "Leave it
 The 50 rules come from "How to unslop your UI", Parts 1 to 5, by gokhan ([@gkurttech](https://x.com/gkurttech)). Each reference entry names its rule number. Ideas below are adapted in new words with new examples:
 
 - [una/unslop-ui](https://github.com/una/unslop-ui) (MIT): "leave it when" exceptions, measuring with `getBoundingClientRect`, the user's choice wins
-- [gwevans/skills](https://github.com/gwevans/skills) (MIT): deslop-ui, one term per concept, neutral destructive actions in lists
+- [gwevans/skills](https://github.com/gwevans/skills) (MIT): deslop-ui, one term per concept, neutral destructive actions in lists. From [a post by Grant Evans](https://x.com/gwevans6/status/2138319284417810651): no repeated values across sections, summaries above shortened side lists
 - [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): direction before edits, heavy, light or healthy, ordered passes
 - [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (MIT): the 24-point score, three-person walk, wiring check, Ask first and Not checked
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0): the four surface modes
+- [google-gemini/demolab](https://github.com/google-gemini/demolab) (Apache 2.0): the half-and-half hero, decorative labels, no palette from mood words, checking below the first screen
 - [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (MIT): a floor that does not bend, honest slots over invented content
 - [rileycx/better-microcopy](https://github.com/rileycx/better-microcopy) (0BSD): decision-changing information, button label first

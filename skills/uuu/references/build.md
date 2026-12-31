@@ -6,17 +6,18 @@ Everything a new screen needs, in one file. `SKILL.md` lists all 52 rules by ID.
 
 1. **Mode.** Persuade, Operate, Read or Experience. Name it for each screen.
 2. **Five-line direction.** What it does and for whom. Where and how it is used. Two or three concrete words for its character. The one place that gets color and care. One small detail only this product would have.
-3. **That last line is information or structure, never a color.** Good: a line computed from the rows says where the problem sits (`<top entity>: <n> of <total> failures`), a row shows the metric this trade reads first, a shortcut skips the step people repeat all day. Not good: a teal accent.
-4. **Real content first.** Headings, labels, one normal row, one very long row, the empty state, the error. Mark what you do not know as a placeholder. Label sample data as sample data, in every state (M6, [Truth](#8-truth)).
-5. **Three real apps** that do this job. Follow the placement they share (L9). If you worked from memory, say so.
+3. **Things, not moods, choose the hue and the typeface.** "Handmade", "warm", "craft", "artisanal" and "food" all lead to the same cream page, terracotta button and display serif. Write two more lines: `hue: from <object, material or place in the subject's world>` and `typeface: from <sign, label or equipment lettering in that world>`. If either line holds an adjective instead of a thing, look again (C2, T2).
+4. **The detail in line 5 is information or structure, never a color.** Good: a line computed from the rows says where the problem sits (`<top entity>: <n> of <total> failures`), a row shows the metric this trade reads first, a shortcut skips the step people repeat all day. Not good: a teal accent.
+5. **Real content first.** Headings, labels, one normal row, one very long row, the empty state, the error. Mark what you do not know as a placeholder. Label sample data as sample data, in every state (M6, [Truth](#8-truth)).
+6. **Three real apps** that do this job. Follow the placement they share (L9). If you worked from memory, say so.
 
 ## 2. What each mode must have
 
 | Mode | Must have | Leave out |
 | --- | --- | --- |
-| **Persuade** | One real visual and one action, both visible without scrolling (L6). A headline that says what it does for whom (M2). Proof with a source (M6) | Eyebrows, three equal feature cards, invented stats |
-| **Operate** | The main list within the [first-screen budget](#4-operate-first-screen-budget). Rows that open (B1). Filters in the URL (B9). Four states: loading, empty, no match, failed (B5) | Greetings (M9), KPI tiles nobody acts on (K11), a hero |
-| **Read** | Text at 60 to 75 characters per line, clear wayfinding, a visible current place | Side content that competes, cards around paragraphs |
+| **Persuade** | One real visual and one action, both visible without scrolling, and one of headline or visual clearly in the lead (L6). A headline that says what it does for whom (M2), with a sentence or two of support. Proof with a source (M6) | Eyebrows, three equal feature cards, invented stats. The half-and-half hero: headline, long paragraph, button and text link on the left, a boxed picture on the right, a strip of figures or specs along the bottom |
+| **Operate** | Opens on the workspace itself. That includes search, directories and small utility tools: the query box, the entries or the tool come first. The main list within the [first-screen budget](#4-operate-first-screen-budget). Rows that open (B1). Filters in the URL (B9). Four states: loading, empty, no match, failed (B5) | Greetings (M9), KPI tiles nobody acts on (K11), a hero |
+| **Read** | Opens on the content itself: a news front on its stories, a blog on its posts, docs on the text or the index. Text at 60 to 75 characters per line, clear wayfinding, a visible current place | A marketing hero above the content, side content that competes, cards around paragraphs |
 | **Experience** | The work first, quiet controls, content visible without scripts | Effects on the controls, motion that hides content |
 
 ## 3. Tokens, set once
@@ -54,6 +55,8 @@ input, select, textarea { font-size: var(--text-body); }
 ```
 
 - These are starting points, not a look. The project's own tokens and the brand win.
+- `--hue` and the typeface come from the two lines you wrote in [section 1](#1-before-any-code). If you would have picked the same hue or face for an unrelated product, it is a habit, not a choice: go back to the object.
+- Prices, counts and timers use the body font with `tabular-nums`. A monospace face is for code, technical docs and terminals (T3).
 - Text needs 4.5:1, large text and meaningful icons 3:1. Dark mode gets its own values, not an inversion.
 - One page container owns the width and side margins on every page (L2). Edges in a column differ by 0px (L1).
 
@@ -85,14 +88,16 @@ At 1440×900 the main list or table shows **at least 5 full rows** without scrol
 | Rule | Do |
 | --- | --- |
 | K1 | One filled button per view. The rest are quiet |
-| K2 | Normal states are plain text. Only exceptions get a badge: "Delivered" is text, "Failed" is a badge |
+| K2 | Normal states are plain text. Only exceptions get a badge: "Delivered" is text, "Failed" is a badge. No tags that only decorate, round or square, on images, above headings or in cards |
 | K5, K6, K7 | One icon set at one size and stroke. No emoji, no sparkles, no arrows on button labels |
-| K11 | A last pass that only deletes. Who would miss it, and what could they no longer do? |
+| K11 | A last pass that only deletes. Who would miss it, and what could they no longer do? "Scroll" cues and text turned sideways along the edge go too |
+| K11, long side lists | A list that only supports the screen gets one summary line computed from all its records, a few rows, and a control or link that reaches every other row. Never shorten the list people came for |
 | K12 | Real `<button>` and `<a href>`, visible focus, a name on every control |
 | T3 | Numeric columns and their headers right-aligned, `font-variant-numeric: tabular-nums`, same decimals. IDs and status codes are names and align with text |
 | T4 | One formatter each for dates, money and units. State the time zone once |
+| T5 | A headline stays whole: no forced break into an italic second line |
 | T7 | No `·`, `•` or `\|` between facts. Use columns or lines |
-| M1, M3, M4 | No helper text that repeats the label, no hype words, no eyebrow above a heading |
+| M1, M3, M4 | No helper text that repeats the label, no hype words, no eyebrow above a heading. A value or status shows in one section of the screen, not several. Repeat it only where someone is about to commit, such as beside the pay button |
 | M5, M7 | Buttons say verb plus object. Errors give the cause and the way out |
 | C4, C5 | No colored left stripes, no boxes in boxes, at most one hairline between groups |
 | B2, B4 | Clickable rows show a quiet full-row hover. Reserve sizes so nothing jumps |
@@ -136,6 +141,9 @@ render(readView());
 ## 9. Check once, fix once, verify once
 
 1. **Audit once.** Look at 375, 768 and 1280, plus 1440×900 for Operate. Use the main task once with a pointer and once with a keyboard, and open every state. Cover the logo: could it be any product?
+   - **Then scroll to the end**, one screen at a time, on a desktop window and a phone at their real height. A full-page capture does not count: it hides what a fixed header covers.
+   - Below the first screen, the page must not turn into one row of three matching cards after another. Give each section the form its content needs, such as a table for a comparison or a list for steps.
+   - A sticky or fixed header keeps a solid surface or a clear edge, and nothing shows through it or stops underneath it.
 2. **Fix in one batch**, deletions first. Then run `node <skill folder>/scripts/lint.mjs <file or URL> --mode <mode> --quiet` once. It prints only the flags and one line of counts, and checks 320px for overflow. A flag is a lead: some have a good reason to stay. Fix the others together.
 3. **Verify once.** Run the same command a second and last time, and look at what changed.
    - Do not run lint after each edit, and do not run it again through `grep` or `tail` to read the result.

@@ -34,8 +34,8 @@ input, select, textarea { font-size: max(1rem, 16px); }
 
 ## T2. A chosen typeface, not the default one
 
-**Tell:** Inter on everything because the starter had it, or a serif on headings only because it looked "premium".
-**Fix:** write down two or three concrete words for the product's character, then choose a face that has them. Clean, modern and minimal do not count: they describe every template. One family usually covers the interface. Add a second only if it has a job, such as large headlines. Check the weights, numerals and languages the product needs before committing, and match icon stroke to the text weight (see K5 in [components-states.md](components-states.md)).
+**Tell:** Inter on everything because the starter had it, or a serif on headings only because it looked "premium" or the brief said "handmade".
+**Fix:** look at the lettering that already exists around the subject: signs, labels, equipment, packaging, printed forms. Name one of those objects and choose a face close to it. Then check the face against two or three concrete words for the product's character. Words alone lead to the same few faces every time, and clean, modern and minimal describe every template. One family usually covers the interface. Add a second only if it has a job, such as large headlines. Prices, counts and timers are not a job for a third, monospace face (see T3). Check the weights, numerals and languages the product needs before committing, and match icon stroke to the text weight (see K5 in [components-states.md](components-states.md)).
 
 Before, a children's swimming school on the starter font:
 
@@ -43,7 +43,7 @@ Before, a children's swimming school on the starter font:
 body { font-family: Inter, sans-serif; }
 ```
 
-After, a rounded face that fits "friendly, sturdy, loud":
+After, a rounded face close to the depth numbers painted along a pool edge. It also fits "friendly, sturdy, loud":
 
 ```css
 @font-face {
@@ -85,8 +85,10 @@ After:
 
 Check that the font has tabular figures. If `1111` and `8888` render at different widths, it does not, and the property does nothing.
 
-**Leave it when:** the number is a name, such as a phone number, order number or postcode. Those align with text.
-**Source:** rule 34 (Part 4).
+When the body font has them, that is enough for prices, counts and timers too. Do not load a monospace family just to stop digits from moving.
+
+**Leave it when:** the number is a name, such as a phone number, order number or postcode. Those align with text. Code editors, terminals and technical docs already have a monospace face with a job, so numbers there may use it.
+**Source:** rule 34 (Part 4). The note on monospace is from google-gemini/demolab.
 
 ## T4. One format per kind of value
 
@@ -117,8 +119,8 @@ export const formatMoney = (amount) => moneyFormat.format(amount);
 
 ## T5. Plain punctuation
 
-**Tell:** `¶` and `§` as ornaments, dashes stitching half-sentences together, curly quotes for flavor, labels that trail off in dots.
-**Fix:** use a period, a comma, or two sentences. Labels, headings and buttons need no closing punctuation.
+**Tell:** `¶` and `§` as ornaments, dashes stitching half-sentences together, curly quotes for flavor, labels that trail off in dots. The same ornament in markup: a headline cut by `<br>` so that its second line can switch to italics.
+**Fix:** use a period, a comma, or two sentences. Labels, headings and buttons need no closing punctuation. A headline is one sentence in one style, and the browser decides where it wraps.
 
 Before:
 
@@ -134,8 +136,20 @@ Storage
 Search
 ```
 
-**Leave it when:** it is a range (34–36), a minus sign, a legal reference that really uses `§`, correct quotation marks around a real quote, or the platform convention that a menu item opening a dialog ends in an ellipsis.
-**Source:** rule 18 (Part 2).
+Before, a headline split for effect:
+
+```html
+<h1>Skates sharpened<br><em>while you wait</em></h1>
+```
+
+After:
+
+```html
+<h1>Skates sharpened while you wait</h1>
+```
+
+**Leave it when:** it is a range (34–36), a minus sign, a legal reference that really uses `§`, correct quotation marks around a real quote, or the platform convention that a menu item opening a dialog ends in an ellipsis. Italics stay for the title of a work, a foreign word or a species name, and a fixed line break stays in a poem or an address.
+**Source:** rule 18 (Part 2). The split headline is from google-gemini/demolab.
 
 ## T6. Text gets the width it needs
 

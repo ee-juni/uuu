@@ -4,7 +4,7 @@ Use this file to jump-start an audit. A search hit is a lead, not a finding. A c
 
 Rule IDs point to the other reference files.
 
-Start with the script where the page can run: `node <skill folder>/scripts/lint.mjs <file or URL> --mode <mode>`. It measures the rendered page, so it finds a purple by its hue whatever the hex (C1), counts drawn font sizes (T1), checks numeric columns (T3), badges (K2), filled buttons (K1), rows on the first screen, reduced motion (B8) and overflow at 320px, and reloads a filtered page (B9). The searches below cover what it does not, and code that no screen shows yet.
+Start with the script where the page can run: `node <skill folder>/scripts/lint.mjs <file or URL> --mode <mode>`. It measures the rendered page, so it finds a purple by its hue whatever the hex (C1), counts drawn font sizes (T1), checks numeric columns (T3), badges (K2), filled buttons on the first screen and in each section below it (K1), headlines split into italics (T5), scroll cues (K11), rows on the first screen, reduced motion (B8) and overflow at 320px, and reloads a filtered page (B9). The searches below cover what it does not, and code that no screen shows yet.
 
 ## Contents
 
@@ -38,6 +38,7 @@ scan 'K7 arrows'             '→|&rarr;|ArrowRight|arrow-right'
 scan 'K5 glyphs as icons'    '✓|✔|✕|✖|★|☆|⚡|🚀|🔥|💰|🎉|💡|📈|👋'
 scan 'T7 separators'         ' (·|•) |&middot;|&bull;|join\(["'\''] *(·|•|\||/|-) *["'\'']\)|>[^<>{}|]* \| [^<>|]*<'
 scan 'T5 odd characters'     '¶|§|—|…|&mdash;|&hellip;'
+scan 'T5 headline splits'    '<br */?> *(<span[^>]*> *)*<(em|i)[ >]' -i
 scan 'K10 false steps'       '>0[1-9]\.?<|["'\'']0[1-9]["'\'']|padStart\(2'
 scan 'M4 eyebrows, capitals' 'text-transform: *uppercase|textTransform|tracking-wide|letter-spacing: *0?\.[0-9]+em|className="[^"]*uppercase'
 scan 'M5 vague buttons'      '>(Submit|OK|Okay|Confirm|Yes|Save changes)<|["'\''](Submit|OK|Okay|Confirm)["'\'']'
@@ -55,10 +56,16 @@ scan 'B9 lost filters'       '\[[a-zA-Z]*([Ff]ilter|[Ss]earch|[Qq]uery|[Tt]ab|[S
 scan 'K12 fake buttons'      '<(div|span|li|tr|td|p|article)[^>]*(onClick|onclick|@click|\(click\))='
 scan 'K12 focus removed'     'outline: *(none|0)|outline-none'
 scan 'K2 badges'             '<(Badge|Chip|Tag|Pill)'
+scan 'K2 tag clutter'        '<(span|div|p|small|li)[^>]* class(Name)?=["'\'']([^"'\'']*[ _-])?(badge|chip|pill|tag|category)s?([ _-][^"'\'']*)?["'\'']' -i
+scan 'K2 boxed labels'       '<(span|div|p|small)[^>]* class(Name)?=["'\'']([^"'\'']* )?(border|bg-[a-z])[^"'\'']* (text-xs|px-[123])[ "'\'']'
+scan 'K11 scroll cues'       '>[^<>[:alpha:]]*scroll( down| for more| to [a-z]+)?[^<>[:alpha:]]*<|scroll-?(cue|hint|indicator)' -i
+scan 'K11 turned edge text'  'writing-mode: *(vertical|sideways)|writingMode|rotate\(-?(90|270)deg\)|rotate-90'
 scan 'K4 distant controls'   'quick actions' -i
 scan 'K8 stand-in pictures'  'picsum|placehold|pravatar|dicebear|undraw|storyset|lorem ipsum' -i
 scan 'L8 scrollbars'         'overflow(-y)?: *scroll|overflow-y-scroll|::-webkit-scrollbar'
 ```
+
+Two of these need a second look in the source. `T5 headline splits` misses a break and an `<em>` that sit on separate lines, so check long headings by eye. The two K2 lines also find tags with square corners or only a border. Each hit is clutter only if it does nothing when clicked and reports no exception.
 
 The glyph line catches common emoji only. For all of them, use Perl, which macOS and most Linux systems have:
 
@@ -107,6 +114,8 @@ count 'K3 boolean controls' '<(Switch|Toggle|Checkbox)|type="checkbox"|role="swi
 Go through these with the product open. None of them can be judged from code.
 
 - Nothing to look at first, or four things shouting at once (L6, K1).
+- A Persuade page that opens on the half-and-half hero: copy and buttons on the left, a boxed picture on the right, a strip of figures along the bottom (L6).
+- A page that runs out of ideas after the first screen and repeats rows of three matching cards. Scroll it at real window height to see this (L6, L5).
 - Screens that look like different products when placed side by side (L5), or change width between tabs (L2).
 - Edges that almost line up (L1), corners that do not share a center (L4), even gaps that hide the groups (L3).
 - A narrow strip of text beside a wide control (T6).
@@ -137,6 +146,10 @@ Go through these with the product open. None of them can be judged from code.
 | `ArrowRight`, `→` | Carousel control, keyboard key, map direction, a diagram |
 | `·`, `\|`, `/` | Breadcrumb, date, fraction, page title, code, a TypeScript union |
 | `—`, `…` | Prose, an empty-value mark, a menu item that opens a dialog |
+| `<br><em>` | A poem, an address, the title of a work on its own line |
+| `tag`, `chip`, `category` | It filters, links, can be removed, or marks an exception |
+| `scrollIndicator`, "scroll" | A native scroll setting, or a hint inside a table that scrolls sideways |
+| `writing-mode`, `rotate-90` | A chart axis, a language set vertically, a chevron that turns when a section opens |
 | `'01'` | Month or time value, an ID, real ordered steps |
 | `Confirm` | An enum, a test name, a function that is not visible text |
 | `Success`, `successfully` | Logs, tests, and results people cannot see otherwise |

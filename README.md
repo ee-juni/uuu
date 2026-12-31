@@ -90,7 +90,7 @@ The audit also opens the states that a screenshot of the main screen leaves out:
 
 ## Lint
 
-`scripts/lint.mjs` opens a page in a browser and measures what a script can measure: purple hues, gradients and glows, the number of font sizes, numeric columns, badges in rows, filled buttons, rows on the first screen, emoji, sparkles, hype words, reduced motion, sideways overflow, and whether a filter survives a reload.
+`scripts/lint.mjs` opens a page in a browser and measures what a script can measure: purple hues, gradients and glows, the number of font sizes, numeric columns, badges in rows, filled buttons on the first screen and in each section below it, rows on the first screen, emoji, sparkles, hype words, headlines split into italics, scroll cues, reduced motion, sideways overflow, and whether a filter survives a reload.
 
 ```bash
 node skills/uuu/scripts/lint.mjs index.html --mode operate --quiet
@@ -119,6 +119,19 @@ Version 2 was compared with version 1 and with no skill on two operations dashbo
 v2 scored 2.7 points above v1 and cost 11% less. It was not faster: wall time was about the same as v1. A v2 page ranked first in all six judging batches.
 
 Limits: the same model built and judged the pages, and the judge's rubric asks for some of the targets v2 teaches. Only single-file HTML dashboards were tested, with 10 pages per arm. Version 2.1 fixes faults found in those pages, mainly summary sentences that did not match the data. It passed a smoke test of two pages, but it has not been through the same blind comparison.
+
+### Version 2.2 against 2.1
+
+A smaller test compared 2.2 with 2.1 on 12 pages: a landing page prompt built four times per version, and a dashboard prompt built twice per version. The averages favored 2.2, but **no difference was statistically significant**.
+
+| Average over 6 pages each | v2.2 | v2.1 | p |
+| --- | ---: | ---: | ---: |
+| Blind "looks AI-made" score, 1 to 10, lower is better | 2.67 | 3.50 | 0.14 |
+| Blind score, out of 24 | 22.2 | 21.0 | 0.08 |
+| Flags per page from the 13 lint checks both versions share | 0.50 | 0.67 | 1.00 |
+| Cost per page | $2.19 | $2.18 | 0.99 |
+
+Limits: Claude Opus 5.6 built the pages, and one blind judge from the same model family scored them. There was no arm without a skill. All eight landing pages, from both versions, came out with a yellow hero and a dark green accent, so 2.2 does not solve pages looking alike. Two rules were added after this test and have not been measured: no value or status repeated across sections (M1), and a summary above a shortened side list (K11).
 
 ## Roadmap: static lint (v3)
 
@@ -252,9 +265,11 @@ These projects shaped the rest:
 | --- | --- | --- |
 | [una/unslop-ui](https://github.com/una/unslop-ui) by Una Kravets | MIT | The "leave it when" exceptions, measuring with `getBoundingClientRect`, and the rule that the user's choice wins |
 | [gwevans/skills](https://github.com/gwevans/skills) by Grant Evans | MIT | Ideas from its deslop-ui skill: one term per concept, and neutral destructive actions in lists |
+| [Post on X](https://x.com/gwevans6/status/2138319284417810651) by Grant Evans | None stated | Two ideas: show a value or status in only one section of a screen, and put a computed summary above a shortened side list |
 | [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Direction before edits, the heavy, light or healthy decision, and ordered passes |
 | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) by Erkam Yaman | MIT | The 24-point score, the three-person walk, the wiring check, and the "Ask first" and "Not checked" report sections |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | The four surface modes |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) by the Gemini team | Apache-2.0 | Ideas from its gemini-frontend-design skill: the half-and-half hero as a template, content pages that open without a hero, decorative labels, split headlines and scroll cues as tells, no palette or typeface from mood words, and checking the page below the first screen |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | A quality floor that does not bend, and honest empty slots in place of invented content |
 | [rileycx/better-microcopy](https://github.com/rileycx/better-microcopy) | 0BSD | Keeping information that changes a decision, and writing the button label first |
 | [agnogad/i-dont-know-design](https://github.com/agnogad/i-dont-know-design) (idnd) by agnogad | MIT | Indirectly, through unslop-anything: the fix-cost ladder behind "take the cheapest fix that solves the cause" |

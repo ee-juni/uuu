@@ -23,6 +23,8 @@ Mark each cell seen, or list it under Not checked. Never mark a cell from memory
 | | Look at |
 | --- | --- |
 | Widths | 375, 768 and 1280 for the web. Operate screens also at 1440×900, for the [first-screen budget](layout-spacing.md#first-screen-budget-operate). 320 for overflow only, checked by `scripts/lint.mjs`. The real device sizes for native apps. If analytics or the user name other sizes, such as 1920, use those |
+| Below the first screen | Scroll to the end one screen at a time, on desktop and on a phone, with the window at the device's real height. Full-page captures stretch tall sections and hide what a fixed header covers, so they do not count. Look for two things: rows of three matching cards repeating once the first screen is over, and page content showing through or stuck under a sticky header |
+| Sections of one screen | The same value or status shown in more than one of them (M1). A long list that only supports the screen, shown in full or cut short with no way to the rest (K11) |
 | Themes | Light and dark, if the product has both |
 | Text | 200% zoom on the web, the largest text setting on native |
 | Data | None yet, one item, many items, a very long name, a missing optional field, a large number, a negative number |
@@ -122,6 +124,7 @@ Every line that went missing is either restored, or listed in the report with th
 Then:
 
 - [ ] Same widths, themes and states as the audit, looked at again, once
+- [ ] Scrolled to the end at real window height, desktop and phone: sections take their form from their content instead of repeating three-card rows, and a sticky or fixed header stays readable and separate from what passes under it. This belongs to the one verify round and does not open another
 - [ ] `node <skill folder>/scripts/lint.mjs <file or URL> --mode <mode>` run again. Each flag left is a blocker to fix, or is explained under Left alone
 - [ ] [Audit snippet](layout-spacing.md#audit-snippet) run again, near misses gone or explained
 - [ ] Every changed control used once with a pointer and once with a keyboard
@@ -132,6 +135,8 @@ Then:
 - [ ] The project's own lint, type check, build and tests run, with the result written down
 - [ ] Code that only served deleted UI removed as well
 - [ ] New copy checked against what the code does
+- [ ] Each value and status shows in one section per screen, or again only where someone is about to commit to it. Wherever a copy was removed, the one that stayed is still correct and complete (M1)
+- [ ] Each shortened side list opened in full: no row is missing, and its summary line matches all the records. The list a screen exists for is not shortened (K11)
 - [ ] The four generated looks in [color.md](color.md) checked, so one template did not replace another, and the detail only this product would have is information or structure, not an accent color
 
 ## Report template

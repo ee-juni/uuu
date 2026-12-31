@@ -43,8 +43,22 @@ After:
 {parcel.isDelayed ? <Badge tone="attention">Delayed</Badge> : <span>{parcel.status}</span>}
 ```
 
-**Leave it when:** people scan for that status all day and act on every value, as in a dispatch board or an incident queue. Then keep the set small and the meaning steady.
-**Source:** rule 6 (Part 1).
+**Labels that only decorate are badge clutter too.** Look for a tag, chip or category name that does nothing when clicked and reports no exception. Usual places: on top of a photo, over a heading, in the corner of a card. The shape is no excuse. A square tag with a hairline border is the same habit as a round pill. If the word helps people choose, keep it as plain text in the card's own lines. If not, delete it.
+
+Before:
+
+```html
+<article><span class="tag-square">Workshop</span><img src="/media/loom.jpg" alt="Floor loom"><h3>Weaving on a floor loom</h3></article>
+```
+
+After:
+
+```html
+<article><img src="/media/loom.jpg" alt="Floor loom"><h3>Weaving on a floor loom</h3><p>Workshop</p></article>
+```
+
+**Leave it when:** people scan for that status all day and act on every value, as in a dispatch board or an incident queue. Then keep the set small and the meaning steady. A chip that filters, links or can be removed is a control, so it may look like one.
+**Source:** rule 6 (Part 1). The note on decorative labels is from google-gemini/demolab.
 
 ## K3. One component per kind of job
 
@@ -246,7 +260,7 @@ After:
 ## K11. Critique it, then delete more
 
 **Tell:** a greeting banner, three KPI cards nobody asked for, and a row of filter tabs above the four bookings people came to see.
-**Fix:** after the first round of fixes, do a second pass that may only delete. For each element left, ask who would miss it and what they could no longer do. If the answer is nobody and nothing, remove it, and remove the code that fed it.
+**Fix:** after the first round of fixes, do a second pass that may only delete. For each element left, ask who would miss it and what they could no longer do. If the answer is nobody and nothing, remove it, and remove the code that fed it. Ornaments that pose as interface go in the same pass: a "SCROLL" cue under the hero, or small text turned sideways along the edge of the screen. People know how to scroll. If the first screen looks finished when it is not, let the next section show at the bottom edge.
 
 Before:
 
@@ -266,8 +280,34 @@ Room 4    Lindqvist 3:30 PM
 ...
 ```
 
-**Leave it when:** the number drives a decision people make on this screen, or the filter is how they find things. Do not remove a feature or information to look cleaner. If deleting would drop a capability, put it under Ask first.
-**Source:** rule 5 (Part 1).
+**Long side lists get shortened, not deleted.** A side list supports the screen but is not why people opened it, such as past repairs on a customer's page. When it runs long, put one line above it that sums it up, show the first few rows, and end with a control that brings up the rest.
+
+- Compute the line from every record in the list, not only the rows on show, and never type it by hand.
+- Leave out of the line any value that another section already shows (M1).
+- Every hidden row stays reachable, through a button that expands the list or a link to the full one.
+
+Before:
+
+```text
+Past repairs
+Gear service       Nov 12, 2026   $60.00
+Brake pads         Aug 3, 2026    $45.00
+... every other repair, down to the first one in 2021
+```
+
+After:
+
+```text
+Past repairs
+23 repairs since March 2021, $1,840.00 in total
+Gear service       Nov 12, 2026   $60.00
+Brake pads         Aug 3, 2026    $45.00
+Wheel truing       May 20, 2026   $30.00
+[Show older repairs]
+```
+
+**Leave it when:** the list is what the screen is for, as on an orders page or in an inbox. Do not shorten that one. Keep an element when the number drives a decision people make on this screen, or the filter is how they find things. Do not remove a feature or information to look cleaner. If deleting would drop a capability, put it under Ask first. Turned text stays where it is the convention: a chart axis, a map, or a language set vertically.
+**Source:** rule 5 (Part 1). Scroll cues and edge text are from google-gemini/demolab. Shortening long side lists is from [a post by Grant Evans](https://x.com/gwevans6/status/2138319284417810651).
 
 ## K12. Real buttons and links
 

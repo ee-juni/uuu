@@ -33,8 +33,28 @@ Format   CSV
 [Export 312 transactions]
 ```
 
-**Leave it when:** it prevents a real mistake or answers something people do get wrong: "Use the name on your passport". Form hints that carry a format rule stay, and stay visible.
-**Source:** rule 2 (Part 1), better-microcopy.
+**Values and statuses repeat too.** Look for one fact shown in several sections of the same screen: in the title, again in the details, again beside the button. Keep it in the section where people need it to act, and take it out of the others. Before you delete a copy, check that the one you keep says at least as much.
+
+Before:
+
+```text
+Throwing for beginners   Full
+Details    Tuesdays, 7 PM. All 12 places taken
+Booking    Class full. All 12 places taken   [Join waiting list]
+```
+
+After:
+
+```text
+Throwing for beginners
+Details    Tuesdays, 7 PM
+Booking    All 12 places taken   [Join waiting list]
+```
+
+A count and the rows it counts are not copies of each other. "3 overdue" above a list and "Overdue" on those three rows both stay.
+
+**Leave it when:** it prevents a real mistake or answers something people do get wrong: "Use the name on your passport". Form hints that carry a format rule stay, and stay visible. A value may also appear again where someone is about to commit to it, such as the total beside the pay button (M10).
+**Source:** rule 2 (Part 1), better-microcopy. Repeated values and statuses are from [a post by Grant Evans](https://x.com/gwevans6/status/2138319284417810651).
 
 ## M2. Name the thing in the heading
 

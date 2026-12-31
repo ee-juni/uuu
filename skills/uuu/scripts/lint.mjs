@@ -38,6 +38,8 @@ const HYPE = [
   "say goodbye to",
 ].join("|");
 
+const SCROLL_CUE = "scroll(?:\\s+(?:down|for more|to (?:explore|discover|see more|continue)))?";
+
 const isPurple = ({ h, s, l }) => h >= 250 && h <= 305 && s >= 0.25 && l >= 0.18 && l <= 0.85;
 
 // ---------------------------------------------------------------- arguments
@@ -202,7 +204,7 @@ async function openBrowser() {
       await document.fonts?.ready;
       await new Promise((done) => setTimeout(done, 150));
     });
-    await page.evaluate(installHelpers, { hype: HYPE });
+    await page.evaluate(installHelpers, { hype: HYPE, scrollCue: SCROLL_CUE });
   };
 
   return {
@@ -270,7 +272,7 @@ async function serveFile(file) {
 // ---------------------------------------------------------------- code that runs in the page
 // Each function below is sent to the browser as text, so it can only use its argument and window.__uuu.
 
-function installHelpers({ hype }) {
+function installHelpers({ hype, scrollCue }) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
   const pen = canvas.getContext("2d", { willReadFrequently: true });
@@ -397,11 +399,12 @@ function installHelpers({ hype }) {
     return [...blocks].map(([el, text]) => ({ el, text: text.replace(/\s+/g, " ").trim() }));
   }
 
-  window.__uuu = { color, colorsIn, toHsl, layers, shown, words, where, primaryList, textBlocks, hype: new RegExp(`\\b(?:${hype})\\b`, "gi") };
+  window.__uuu = { color, colorsIn, toHsl, layers, shown, words, where, primaryList, textBlocks, hype: new RegExp(`\\b(?:${hype})\\b`, "gi"),
+    scrollCue: new RegExp(`^\\P{L}*${scrollCue}\\P{L}*$`, "iu") };
 }
 
 function measureDesktop() {
-  const { color, colorsIn, toHsl, layers, shown, words, where, primaryList, textBlocks, hype } = window.__uuu;
+  const { color, colorsIn, toHsl, layers, shown, words, where, primaryList, textBlocks, hype, scrollCue } = window.__uuu;
   const all = [...document.querySelectorAll("html, body, body *")].filter((el) => !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION)$/.test(el.tagName));
   const visible = new Set(all.filter(shown));
   const sample = (list, limit = 5) => list.slice(0, limit);
@@ -619,13 +622,58 @@ function measureDesktop() {
     };
   }
 
-  // 6. Filled buttons on the first screen. A selected tab or toggle is a state, not an action.
-  const filled = [...document.querySelectorAll("button, a[href], input[type=submit], input[type=button], [role=button]")].filter((el) => {
+  // 6. Filled buttons. A selected tab or toggle is a state, not an action.
+  const allFilled = [...document.querySelectorAll("button, a[href], input[type=submit], input[type=button], [role=button]")].filter((el) => {
     const box = el.getBoundingClientRect();
-    if (!visible.has(el) || el.disabled || box.top >= innerHeight || box.bottom <= 0 || box.height < 24 || box.height > 80 || box.width > 480) return false;
+    if (!visible.has(el) || el.disabled || box.height < 24 || box.height > 80 || box.width > 480) return false;
     if (el.matches("[role=tab], [aria-pressed], [aria-selected=true], [aria-current], [aria-checked]")) return false;
     const fill = color(getComputedStyle(el).backgroundColor);
     return fill && fill.a > 0.9 && contrast(fill, backdrop(el.parentElement)) >= 3;
+  });
+  const belowFold = (el) => el.getBoundingClientRect().top >= innerHeight;
+  const filled = allFilled.filter((el) => !belowFold(el) && el.getBoundingClientRect().bottom > 0);
+
+  const SECTION = "section, [role=region]";
+  const unwrapped = (el) => {
+    const children = [...el.children].filter((child) => visible.has(child));
+    return children.length === 1 && !children[0].matches(SECTION) ? unwrapped(children[0]) : el;
+  };
+  const pageBlocks = unwrapped(document.querySelector("main, [role=main]") ?? document.body);
+  const sectionOf = (el) => {
+    const section = el.closest(SECTION);
+    if (section && !section.contains(pageBlocks)) return section;
+    if (!pageBlocks.contains(el)) return el.closest("header, footer, nav, aside") ?? el.parentElement;
+    let block = el;
+    while (block !== pageBlocks && block.parentElement !== pageBlocks) block = block.parentElement;
+    return block;
+  };
+  const filledBySection = new Map();
+  for (const el of allFilled) filledBySection.set(sectionOf(el), [...(filledBySection.get(sectionOf(el)) ?? []), el]);
+  const crowdedSections = [...filledBySection].filter(([, buttons]) => buttons.length > 1 && buttons.some(belowFold))
+    .map(([section, buttons]) => {
+      const heading = section.querySelector("h1, h2, h3, h4");
+      return { section: heading ? where(heading) : where(section), count: buttons.length, buttons: buttons.slice(0, 6).map(where) };
+    });
+
+  const italicRunsByLine = (heading) => {
+    const lines = [[]];
+    const read = (parent) => {
+      for (const node of parent.childNodes) {
+        if (node.nodeType === 3 && node.data.trim()) lines.at(-1).push(/italic|oblique/.test(getComputedStyle(parent).fontStyle));
+        if (node.nodeType !== 1 || !visible.has(node) && node.tagName !== "BR") continue;
+        const block = !/^(inline|contents)/.test(getComputedStyle(node).display);
+        if (node.tagName === "BR" || block) lines.push([]);
+        read(node);
+        if (block) lines.push([]);
+      }
+    };
+    read(heading);
+    return lines.filter((line) => line.length);
+  };
+  const splitHeadlines = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6, [role=heading]")].filter((el) => {
+    if (!visible.has(el)) return false;
+    const lines = italicRunsByLine(el);
+    return lines.some(([startsItalic], i) => i > 0 && startsItalic && lines[i - 1].includes(false));
   });
 
   // 8. Emoji and sparkles, 9. hype
@@ -668,7 +716,8 @@ function measureDesktop() {
     effects, patterns: sample(patterns, 8), unreadableCanvas,
     fontSizes: [...sizes.values()].sort((a, b) => a.px - b.px),
     columns, namedColumns, badges, firstScreen,
-    filled: filled.map(where),
+    filled: filled.map(where), crowdedSections, splitHeadlines: splitHeadlines.map(where),
+    scrollCues: blocks.filter(({ text }) => scrollCue.test(text)).map(({ el, text }) => ({ found: text.replace(/^"|"$/g, ""), at: where(el) })),
     emoji: matches(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu).filter(({ found }) => found !== "✨"),
     glyphs: matches(/[✓✔✕✖✗★☆]/gu),
     sparkles: [...matches(/[✨✦✧🪄]/gu), ...sparkleIcons.map((el) => ({ found: "icon", at: where(el) }))],
@@ -832,6 +881,15 @@ function sizeCheck(sizes, mode, label) {
     { count: sizes.length, sizes: sizes.map(({ px, count }) => ({ px, count })) });
 }
 
+function ornamentChecks({ splitHeadlines, scrollCues }) {
+  return [
+    check("headline-split", "T5", "Italic line in a headline", splitHeadlines.length ? "flag" : "pass",
+      splitHeadlines.length ? `${plural(splitHeadlines.length, "headline")} broken so a later line can turn italic` : "none", splitHeadlines.slice(0, 6), { count: splitHeadlines.length }),
+    check("scroll-cue", "K11", "Scroll cues", scrollCues.length ? "flag" : "pass", scrollCues.length ? `${scrollCues.length} found` : "none",
+      scrollCues.slice(0, 6).map(({ found, at }) => `${found} in ${at}`), { count: scrollCues.length }),
+  ];
+}
+
 function browserChecks(page, { css, overflow, filters, mode }) {
   const checks = [purpleCheck(page.colors, page.unreadableCanvas ? `, ${plural(page.unreadableCanvas, "canvas", "canvases")} could not be read` : "")];
 
@@ -898,6 +956,12 @@ function browserChecks(page, { css, overflow, filters, mode }) {
       : masked.length ? `none, but overflow-x is hidden at ${masked.map((o) => `${o.width}px`).join(", ")} and content runs past the edge` : "none at 1440px or 320px",
     [...wide, ...masked].flatMap((o) => o.culprits.map((c) => `${o.width}px: ${c}`)),
     { widths: overflow.map(({ width, overflow: px, hidden }) => ({ width, overflow: px, hidden })) }));
+
+  const crowded = page.crowdedSections;
+  checks.push(check("section-buttons", "K1", "Filled buttons, per section", crowded.length ? "flag" : "pass",
+    crowded.length ? `${plural(crowded.length, "section")} below the fold with more than one` : "no section below the fold has more than one",
+    crowded.slice(0, 6).map(({ section, count, buttons }) => `${section}: ${count} filled, ${buttons.join("; ")}`), { sections: crowded }));
+  checks.push(...ornamentChecks(page));
   return checks;
 }
 
@@ -945,6 +1009,14 @@ async function staticChecks({ target, file, mode }) {
   const text = html.replace(/<(script|style|template|noscript|code|pre|textarea|head)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   const found = (pattern) => [...text.matchAll(pattern)].map((m) => ({ found: m[0], at: `"${text.slice(Math.max(0, m.index - 20), m.index + 30).trim()}"` }));
 
+  const markup = html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript|code|pre|textarea|head)\b[\s\S]*?<\/\1>|&#?\w+;/gi, " ");
+  const startsItalic = (line) => /^\s*(?:<\/?span\b[^>]*>\s*)*<(?:em|i)\b[^>]*>\s*[^<\s]/i.test(line);
+  const hasUpright = (line) => /\S/.test(line.replace(/<(em|i)\b[\s\S]*?<\/\1>/gi, "").replace(/<[^>]*>/g, ""));
+  const splitHeadlines = [...markup.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .filter(([, , inner]) => inner.split(/<br\s*\/?>/i).some((line, i, lines) => i > 0 && startsItalic(line) && hasUpright(lines[i - 1])))
+    .map(([, tag, inner]) => `${tag} "${inner.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 32)}"`);
+  const scrollCues = [...markup.matchAll(new RegExp(`>([^\\p{L}<>]*${SCROLL_CUE}[^\\p{L}<>]*)<`, "giu"))].map((m) => ({ found: m[1].trim(), at: "the source" }));
+
   const colors = new Map();
   for (const [value] of css.matchAll(/#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^()]*\)/gi)) {
     const hsl = hslOf(value);
@@ -977,6 +1049,8 @@ async function staticChecks({ target, file, mode }) {
     check("reduced-motion", "B8", "Reduced motion", !moves || reduced ? "pass" : "flag",
       !moves ? "no CSS animation or transition, so no rule is needed" : reduced ? "motion present, prefers-reduced-motion handled" : "motion present, no prefers-reduced-motion rule", [], { hasMotion: moves, handled: reduced }),
     skip("overflow", "blocker", "Sideways overflow"),
+    skip("section-buttons", "K1", "Filled buttons, per section"),
+    ...ornamentChecks({ splitHeadlines, scrollCues }),
   ];
 }
 

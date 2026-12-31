@@ -42,6 +42,8 @@ After:
 **Tell:** a cream page (`#F4F1EA`, `#FAF7F2`), a terracotta accent (`#D97757`) and a serif used only for headings, whatever the product is. Each part is fine alone. The set, on a product with no reason for it, is the template.
 **Fix:** take the palette from the subject: its materials, places, equipment, packaging, uniforms, signage or existing brand. Name the source of each color in one phrase. If you cannot, it is a default.
 
+**A mood word is not a source.** "Handmade", "warm", "craft", "artisanal" and "food" are how most beige pages start: the adjective pulls in cream, terracotta and a display serif before anyone has looked at the product. Go from the word to a thing you could photograph: the glaze in the kiln, the crate the fruit ships in, the floor of the workshop, the enamel on the machine. Take the hue from that thing, and the typeface from lettering found near it (T2). The quiet version of the same fault is one neutral hue used for every product. If your grays would suit an unrelated product just as well, they have no source yet.
+
 Before, a tennis court booking page:
 
 ```css
@@ -67,8 +69,8 @@ After, taken from the court and the ball:
 
 Before swapping a palette, check text at 4.5:1, large text and meaningful icons at 3:1, in light and in dark. Dark mode is its own set of values, not an inversion.
 
-**Leave it when:** cream, clay or a serif is the brand's own look, or the user chose it. A palette swap changes identity: propose it with the reason and wait, unless you were asked to restyle.
-**Source:** rule 42 (Part 5). The neutral look as a third template is from unslop-anything.
+**Leave it when:** cream, clay or a serif is the brand's own look, or the user chose it. The object you named may also turn out to be cream or clay. Then use it, and say which object it was. A palette swap changes identity: propose it with the reason and wait, unless you were asked to restyle.
+**Source:** rule 42 (Part 5). The neutral look as a third template is from unslop-anything. The guard against mood words is from google-gemini/demolab.
 
 ## C3. Color only for meaning
 

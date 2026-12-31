@@ -157,7 +157,7 @@ function Screen({ title, action, children }) {
 
 Before, an observatory event page: a title, then four equal sections of text.
 
-After: a large photograph of the moon at the top, the title and "Book a place" under it, then starts, ends and price in one row. The rest follows below.
+After: a large photograph of the moon at the top, with the title and "Book a place" under it. Start, end and price open the section below, as plain text.
 
 ```html
 <article class="event">
@@ -169,8 +169,25 @@ After: a large photograph of the moon at the top, the title and "Book a place" u
 
 Never invent the anchor. If there is no real photo or number, ask for one or leave a marked slot (see K8 in [components-states.md](components-states.md)).
 
-**Leave it when:** people scan for one row: dense lists, settings, forms, admin tables. There the best anchor is a clear title and good alignment, and the [first-screen budget](#first-screen-budget-operate) applies instead.
-**Source:** rule 41 (Part 5).
+**The half-and-half hero is a template, not an anchor.** On Persuade screens, this is the layout that generators reach for:
+
+```text
+Headline                 |
+Long paragraph           |   picture or video
+[Main action] text link  |   in a box
+------------------------ |
+figure  figure  figure   |
+```
+
+Every part gets half the room, so nothing leads, and unrelated products end up with one page between them. Instead:
+
+- Pick what leads, the headline or the visual, and let it use the full width or height of the first screen.
+- Keep the supporting copy to a sentence or two. Move the rest down the page.
+- Show one action. A second one waits until the visitor has read enough to need it.
+- Drop the strip of figures or specs. One that helps people decide goes lower, next to what it describes, with its source (M6).
+
+**Leave it when:** people scan for one row: dense lists, settings, forms, admin tables. There the best anchor is a clear title and good alignment, and the [first-screen budget](#first-screen-budget-operate) applies instead. Two columns are also fine when both sides work together, such as a form next to the live result it changes.
+**Source:** rule 41 (Part 5). The half-and-half hero is from google-gemini/demolab.
 
 ## L7. No grid or dot backgrounds
 
